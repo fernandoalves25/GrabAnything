@@ -6,6 +6,15 @@ Abre um Chrome de verdade, escuta o que a página carrega e injeta um painel par
 baixar qualquer mídia dela: vídeo (HLS, DASH, MP4, `MediaSource`), áudio,
 legendas, imagens, GIFs e transmissões ao vivo.
 
+**Feito para os sites que os outros baixadores ignoram.** Tube sites, lives da madrugada,
+fóruns e galerias NSFW: player sem link, aviso de "você tem 18 anos?", prévia borrada,
+popup em cima de popup e aba que redireciona para anúncio. O GrabAnything resolve isso e
+continua discreto: perfil de navegador próprio, longe do seu Chrome do dia a dia, galerias
+inteiras num clique e, para quando alguém chega, um botão de pânico que troca tudo por um
+editor de código.
+
+<p align="center"><img src="docs/img/panico.gif" alt="Três toques em F trocam um site de vídeo por um editor de código" width="560"></p>
+
 ```
 grabanything.exe                    # modo normal, sem terminal: navegador + ícone na bandeja
 grabanything.exe --terminal         # o mesmo, com um terminal mostrando as mensagens

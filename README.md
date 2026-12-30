@@ -12,6 +12,7 @@ Portable app for Windows. Nothing to install, no account, no telemetry.
 ![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d4)
 ![Formats](https://img.shields.io/badge/formats-HLS%20%C2%B7%20DASH%20%C2%B7%20MP4%20%C2%B7%20blob%20%C2%B7%20MSE-7c3aed)
+![NSFW friendly](https://img.shields.io/badge/NSFW-friendly-db2777)
 
 <img src="docs/img/demo.gif" alt="Opening the panel on a page with a video and downloading it" width="720">
 
@@ -36,6 +37,18 @@ GrabAnything takes a different route. It opens **a real Chrome window**, watches
 | **Images and GIFs** | Every image on the page, the largest version of each, in bulk |
 
 Downloads reuse the exact headers and cookies Chrome sent when the video played, so servers that reject "non-browser" requests still answer.
+
+## Made for the sites other downloaders skip
+
+Tube sites, late-night streams, forums and NSFW galleries are exactly where most tools give up: players with no link, "are you 18?" gates, blurred previews, pop-up mazes and tabs that redirect to ads. GrabAnything was built for them, and it stays discreet.
+
+- **Age gates and pop-ups clicked away** for you, and blurred thumbnails and previews come back sharp.
+- **Whole galleries in one click**, at the largest size the site has.
+- **Its own browser profile**, apart from your everyday Chrome: nothing in your main history, and incognito tabs are saved and restored too.
+- **Sites locked to another country** can open through a proxy, only those sites.
+- **And for when someone walks in:** tap a key three times. The browser vanishes, videos pause, and a code editor takes its place, still "typing" as you hit the keys.
+
+<p align="center"><img src="docs/img/panico.gif" alt="Three taps on F swap a video site for a code editor that keeps typing" width="640"></p>
 
 ## Download
 
@@ -140,4 +153,4 @@ Bug reports with the player type (HLS, DASH, blob…) and the relevant `logs/app
 
 [MIT](LICENSE). Use it to download content you have the right to download.
 
-<sub>Keywords: video downloader, m3u8 downloader, HLS downloader, DASH mpd downloader, blob video downloader, MediaSource recorder, stream recorder, download embedded video, save video from any website, bulk image downloader, Chrome, Windows, portable.</sub>
+<sub>Keywords: video downloader, NSFW video downloader, tube site downloader, gallery downloader, m3u8 downloader, HLS downloader, DASH mpd downloader, blob video downloader, MediaSource recorder, stream recorder, download embedded video, save video from any website, bulk image downloader, Chrome, Windows, portable.</sub>
