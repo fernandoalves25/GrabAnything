@@ -24,3 +24,6 @@ dist/
 # Cópias e anotações locais
 download.js.bak
 PUBLICAR.md
+
+# Vídeo em Remotion: só o código vai; o que sai do render vai para docs/
+video/out/

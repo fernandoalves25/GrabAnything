@@ -48,7 +48,7 @@ Tube sites, late-night streams, forums and NSFW galleries are exactly where most
 - **Sites locked to another country** can open through a proxy, only those sites.
 - **And for when someone walks in:** tap a key three times. The browser vanishes, videos pause, and a code editor takes its place, still "typing" as you hit the keys.
 
-<p align="center"><img src="docs/img/panico.gif" alt="Three taps on F swap a video site for a code editor that keeps typing" width="640"></p>
+<p align="center"><a href="docs/video/panico-en.mp4"><img src="docs/img/panico-3d-en.gif" alt="Animated short: a guy watches a video, the door opens, he slaps the keyboard without looking and the screen turns into a code editor" width="720"></a><br><sub><a href="docs/video/panico-en.mp4">Watch in HD (MP4)</a></sub></p>
 
 ## Download
 
@@ -141,6 +141,7 @@ lib/telas/           the panic button work screens
 casca/               grabanything.exe: launcher, tray icon and panic window switching (Rust)
 scripts/             packaging
 test/                unit and end-to-end tests
+video/               the panic button animation (Remotion + Three.js): npx remotion render PanicoEN
 ```
 
 A GitHub Actions workflow builds the zip and attaches it to every release tagged `v*`.

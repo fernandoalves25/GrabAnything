@@ -6,14 +6,23 @@ Abre um Chrome de verdade, escuta o que a página carrega e injeta um painel par
 baixar qualquer mídia dela: vídeo (HLS, DASH, MP4, `MediaSource`), áudio,
 legendas, imagens, GIFs e transmissões ao vivo.
 
-**Feito para os sites que os outros baixadores ignoram.** Tube sites, lives da madrugada,
-fóruns e galerias NSFW: player sem link, aviso de "você tem 18 anos?", prévia borrada,
-popup em cima de popup e aba que redireciona para anúncio. O GrabAnything resolve isso e
-continua discreto: perfil de navegador próprio, longe do seu Chrome do dia a dia, galerias
-inteiras num clique e, para quando alguém chega, um botão de pânico que troca tudo por um
-editor de código.
+## Feito para os sites que os outros baixadores ignoram
 
-<p align="center"><img src="docs/img/panico.gif" alt="Três toques em F trocam um site de vídeo por um editor de código" width="560"></p>
+Tube sites, lives da madrugada, fóruns e galerias NSFW são justamente onde a maioria das
+ferramentas desiste: player sem link, aviso de "você tem 18 anos?", prévia borrada, popup
+em cima de popup e aba que redireciona para anúncio. O GrabAnything foi feito para eles, e
+continua discreto.
+
+- **Avisos de idade e popups somem sozinhos**, e miniaturas e prévias borradas voltam nítidas.
+- **Galerias inteiras num clique**, no maior tamanho que o site tiver.
+- **Perfil de navegador próprio**, longe do seu Chrome do dia a dia: nada no seu histórico
+  principal, e as abas anônimas também são guardadas e reabertas.
+- **Sites bloqueados no seu país** podem abrir por um proxy, só eles.
+- **E para quando alguém chega:** bata três vezes numa tecla. O navegador some, os vídeos
+  param e um editor de código toma o lugar, continuando a "digitar" enquanto você aperta as
+  teclas.
+
+<p align="center"><a href="docs/video/panico-pt.mp4"><img src="docs/img/panico-3d-pt.gif" alt="Animação: o rapaz assiste a um vídeo, a porta abre, ele bate a mão no teclado sem olhar e a tela vira um editor de código" width="720"></a><br><sub><a href="docs/video/panico-pt.mp4">Ver em HD (MP4)</a></sub></p>
 
 ```
 grabanything.exe                    # modo normal, sem terminal: navegador + ícone na bandeja
