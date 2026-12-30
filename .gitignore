@@ -1,0 +1,26 @@
+node_modules/
+
+# Dados pessoais: perfil do navegador (cookies e logins), sessões, ajustes e logs
+chrome-profile/
+chrome-tela/
+sessions/
+settings.json
+settings.json.*
+logs/
+.claude/
+
+# Arquivos baixados e temporários
+downloads/
+.tmp/
+*.part
+*.part.meta.json
+bin/
+
+# Casca em Rust (grabanything.exe) e pacote pronto: vão para Releases, não para o código
+casca/target/
+dist/
+/grabanything.exe
+
+# Cópias e anotações locais
+download.js.bak
+PUBLICAR.md

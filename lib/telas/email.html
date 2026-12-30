@@ -1,0 +1,89 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Caixa de entrada (3) - marina.rocha@empresa.com.br - Correio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f6cbd'/%3E%3Cpath d='M6 10h20v13H6zM6 10l10 8 10-8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{font:14px "Segoe UI",Arial,sans-serif;color:#242424;background:#f5f5f5;display:grid;grid-template:48px minmax(0,1fr)/220px 360px minmax(0,1fr);user-select:none;cursor:default}
+.topo{grid-area:1/1/2/4;background:#0f6cbd;color:#fff;display:flex;align-items:center;gap:16px;padding:0 16px}.topo b{font-weight:600;width:188px}
+.busca{background:#fff;color:#616161;border-radius:4px;height:32px;line-height:32px;padding:0 12px;width:440px}.topo .av{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#c4314b;display:grid;place-items:center;font-weight:600}
+.pastas{background:#f0f0f0;padding:12px 8px;overflow:hidden}.novo{background:#0f6cbd;color:#fff;border-radius:4px;padding:8px 14px;display:inline-block;margin:0 0 14px 6px;font-weight:600}
+.pastas div{padding:7px 12px;border-radius:4px;display:flex}.pastas div span{margin-left:auto;color:#0f6cbd;font-weight:600}.pastas .on{background:#dde6f4;font-weight:600}.pastas h6{margin:16px 12px 6px;font:600 12px "Segoe UI";color:#616161}
+.lista{background:#fff;border-right:1px solid #e0e0e0;overflow:hidden;display:flex;flex-direction:column}.lista nav{display:flex;gap:18px;padding:12px 16px;border-bottom:1px solid #e0e0e0;font-weight:600}.lista nav span:first-child{color:#0f6cbd;border-bottom:2px solid #0f6cbd;padding-bottom:9px;margin-bottom:-13px}
+#msgs{overflow:hidden}.m{padding:10px 16px 10px 13px;border-bottom:1px solid #f0f0f0;border-left:3px solid transparent;cursor:pointer}.m.nl{border-left-color:#0f6cbd}.m.nl .de,.m.nl .as{font-weight:600}.m.on{background:#dde6f4}
+.m .de{display:flex}.m .de small{margin-left:auto;color:#616161;font-weight:400}.m .as{color:#242424;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.m .pr{color:#616161;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ler{background:#fff;margin:8px;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 3px #0002}
+#rola{flex:1;overflow:auto;padding:20px 28px}.ler h2{font:600 20px "Segoe UI";margin:0 0 16px}
+.cab{display:flex;gap:12px;align-items:center}.cab .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}.cab small{display:block;color:#616161}.cab time{margin-left:auto;color:#616161;font-size:12px}
+.corpo{margin:18px 0 0 52px;line-height:1.55;white-space:pre-wrap}
+.resp{border:1px solid #c7c7c7;border-radius:6px;margin:22px 0 10px 52px}.resp .para{padding:8px 12px;border-bottom:1px solid #e0e0e0;color:#616161}.resp .para b{color:#242424;font-weight:400;background:#ebf3fc;border-radius:10px;padding:1px 8px}
+#texto{padding:12px;min-height:150px;line-height:1.55;white-space:pre-wrap}.resp .pe{display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid #e0e0e0}.enviar{background:#0f6cbd;color:#fff;border-radius:4px;padding:6px 18px;font-weight:600}.resp .pe span{color:#616161}.resp .pe i{margin-left:auto;font-style:normal;color:#616161;font-size:12px}
+.ant{margin:14px 0 0 52px;color:#616161;border-left:2px solid #e0e0e0;padding-left:12px;white-space:pre-wrap;font-size:13px}
+#cur{display:inline-block;width:1px;height:18px;background:#242424;vertical-align:-4px;animation:p 1.06s steps(1) infinite}@keyframes p{50%{opacity:0}}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#242424;color:#fff;border-radius:6px;padding:10px 18px;opacity:0;transition:opacity .3s}.aviso.on{opacity:1}
+</style></head><body>
+<div class="topo"><b>Correio</b><div class="busca">🔍 Pesquisar</div><div class="av">MR</div></div>
+<div class="pastas"><div class="novo">✉ Novo email</div>
+<div class="on">Caixa de Entrada<span id="nlidas"></span></div><div>Lixo Eletrônico</div><div>Rascunhos<span>1</span></div><div>Itens Enviados</div><div>Agendado</div><div>Itens Excluídos</div><div>Arquivo Morto</div>
+<h6>PASTAS</h6><div>Financeiro</div><div>Fornecedores</div><div>Fechamento mensal</div><div>RH</div></div>
+<div class="lista"><nav><span>Destaques</span><span>Outros</span></nav><div id="msgs"></div></div>
+<div class="ler"><div id="rola"></div></div>
+<div class="aviso" id="aviso">Mensagem enviada</div>
+<script>
+// Correio de mentira: qualquer tecla continua a resposta que estava sendo escrita. Quando ela
+// termina, a tecla seguinte a envia e abre a próxima mensagem da caixa, com outra resposta.
+var $=function(i){return document.getElementById(i)},esc=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var CORES=['#038387','#8764b8','#ca5010','#4f6bed','#498205','#c239b3','#0078d4'];
+var M=[
+ {de:'Ricardo Alves',em:'ricardo.alves@empresa.com.br',as:'Fechamento de dezembro — conferência dos custos',h:'09:42',
+  t:'Oi, Marina,\n\nConsegue me mandar até amanhã a planilha de custos de dezembro já conferida? Preciso fechar o DRE do mês e apresentar na reunião de sexta.\n\nSe tiver alguma despesa fora do padrão, marca na coluna de observações.\n\nObrigado,\nRicardo',
+  r:'Oi, Ricardo,\n\nMando amanhã de manhã. Já conferi fornecedores e impostos; falta só bater os fretes da última semana com as notas da transportadora.\n\nTem dois pontos fora do padrão: o anúncio da campanha de Natal veio 18% acima do previsto, e a energia teve uma cobrança retroativa de novembro. Vou destacar os dois na planilha.\n\nAbraço,\nMarina'},
+ {de:'Juliana Prado',em:'juliana@escritorioprado.com.br',as:'Documentos para a apuração do Simples',h:'08:15',
+  t:'Bom dia!\n\nPara a apuração do Simples deste mês, preciso do relatório de faturamento por dia e dos extratos das duas contas.\n\nO prazo do DAS é dia 20.\n\nAtenciosamente,\nJuliana Prado\nEscritório Prado Contabilidade',
+  r:'Bom dia, Juliana,\n\nSegue em anexo o relatório de faturamento por dia, gerado direto do sistema. Os extratos das duas contas eu envio até o fim da tarde, assim que o banco liberar o fechamento.\n\nQualquer divergência, me avise.\n\nObrigada,\nMarina'},
+ {de:'Distribuidora Sul',em:'comercial@distsul.com.br',as:'Proposta — lote de janeiro',h:'Ontem',
+  t:'Prezada Marina,\n\nConforme conversamos, segue a proposta para o lote de janeiro com 6% de desconto para pagamento à vista.\n\nA validade é de 10 dias.\n\nAtt,\nEquipe Comercial',
+  r:'Olá,\n\nObrigada pela proposta. Para seguirmos, preciso de duas coisas: o prazo de entrega confirmado para a primeira semana de janeiro e a possibilidade de dividir em duas vezes sem perder metade do desconto.\n\nCom isso eu levo para aprovação ainda esta semana.\n\nAtenciosamente,\nMarina Rocha'},
+ {de:'Felipe Costa',em:'felipe.costa@empresa.com.br',as:'Re: integração do gateway',h:'Ontem',
+  t:'Marina, subi a correção da conciliação. Agora as taxas do gateway entram separadas do valor da venda.\n\nPode conferir se o relatório de novembro bate com o extrato?',
+  r:'Felipe, conferi novembro inteiro: agora bate centavo por centavo com o extrato. Só ficou uma diferença de R$ 3,20 no dia 14, que é um estorno parcial lançado no dia seguinte.\n\nAcho que vale mostrar o estorno na mesma linha da venda original. Consegue ver isso?\n\nValeu!'},
+ {de:'RH',em:'rh@empresa.com.br',as:'Recesso de fim de ano',h:'Seg',
+  t:'Pessoal,\n\nLembrando que o recesso vai de 24/12 a 01/01. Quem precisar trabalhar nesses dias, alinhe com o gestor até sexta.\n\nBoas festas!\nRH',
+  r:'Oi, pessoal do RH,\n\nVou precisar trabalhar no dia 30 para fechar o mês, já alinhei com o Ricardo. Nos outros dias fico de recesso.\n\nBoas festas para vocês também!\nMarina'},
+];
+var A=0,aberta=0,feito='',lidas={};
+function cor(n){var s=0;for(var i=0;i<n.length;i++)s+=n.charCodeAt(i);return CORES[s%CORES.length]}
+function ini(n){return n.split(' ').map(function(p){return p[0]}).slice(0,2).join('')}
+function pintarLista(){
+  $('msgs').innerHTML=M.map(function(m,i){return'<div class="m'+(lidas[i]?'':' nl')+(i===aberta?' on':'')+'" data-i="'+i+'"><div class="de">'+esc(m.de)+'<small>'+m.h+'</small></div><div class="as">'+esc(m.as)+'</div><div class="pr">'+esc(m.t.replace(/\n+/g,' '))+'</div></div>'}).join('');
+  var n=M.filter(function(m,i){return!lidas[i]}).length;$('nlidas').textContent=n||'';
+  document.title=(n?'Caixa de entrada ('+n+')':'Caixa de entrada')+' - marina.rocha@empresa.com.br - Correio';
+}
+function pintar(){
+  var m=M[aberta],escrevendo=aberta===A;lidas[aberta]=1;
+  var h='<h2>'+esc(m.as)+'</h2><div class="cab"><div class="av" style="background:'+cor(m.de)+'">'+ini(m.de)+'</div><div>'+esc(m.de)+'<small>'+esc(m.em)+' · Para: você</small></div><time>'+m.h+'</time></div>';
+  if(escrevendo)h+='<div class="resp"><div class="para">Para: <b>'+esc(m.de)+'</b></div><div id="texto">'+esc(feito)+'<span id="cur"></span></div><div class="pe"><span class="enviar">Enviar</span><span>📎</span><span>🖼</span><span>☺</span><i>Rascunho salvo às '+new Date().toTimeString().slice(0,5)+'</i></div></div><div class="ant">'+esc(m.t)+'</div>';
+  else h+='<div class="corpo">'+esc(m.t)+'</div>';
+  $('rola').innerHTML=h;pintarLista();
+}
+function enviar(){
+  var a=$('aviso');a.classList.add('on');setTimeout(function(){a.classList.remove('on')},1800);
+  // A respondida desce para o fim da caixa com outro horário; a próxima abre já com a resposta começando
+  var m=M.splice(A,1)[0];m.h=new Date().toTimeString().slice(0,5);M.push(m);
+  var l={};Object.keys(lidas).forEach(function(k){k=+k;if(k<A)l[k]=1;else if(k>A)l[k-1]=1});lidas=l;lidas[M.length-1]=1;
+  aberta=A;feito='';
+}
+function escrever(){
+  aberta=A;var r=M[A].r;
+  if(feito.length<r.length){var t=/^\n+/.exec(r.slice(feito.length));feito+=t?t[0]:r[feito.length];return}
+  enviar();
+}
+addEventListener('keydown',function(e){
+  var k=e.key,m=e.ctrlKey||e.metaKey||e.altKey;
+  if(m&&!(e.ctrlKey&&e.altKey&&k.length===1)){if(e.ctrlKey&&/^(s|Enter)$/i.test(k))e.preventDefault();return}
+  if(k.length===1||k==='Enter'||k==='Tab'||k==='Dead'){e.preventDefault();escrever();pintar();var r=$('rola'),c=$('cur');if(c&&c.offsetTop>r.scrollTop+r.clientHeight-60)r.scrollTop=c.offsetTop-r.clientHeight/2;return}
+  if(k==='Backspace'){e.preventDefault();aberta=A;feito=feito.slice(0,-1);pintar()}
+});
+document.addEventListener('mousedown',function(e){var d=e.target.closest('.m');if(!d)return;aberta=+d.dataset.i;pintar()});
+// Começa no meio de uma frase
+feito=M[0].r.slice(0,M[0].r.indexOf('falta só')+9);
+pintar();
+</script></body></html>

@@ -1,0 +1,39 @@
+{
+  "name": "grabanything",
+  "version": "2.1.0",
+  "description": "Download any video you can play in your browser: HLS (m3u8), DASH (mpd), MP4, blob and MediaSource streams, live streams, audio, subtitles and images, from a real Chrome window.",
+  "main": "download.js",
+  "scripts": {
+    "start": "node download.js",
+    "check": "node download.js --check",
+    "download": "node download.js",
+    "test": "node test/run.js",
+    "casca": "cargo build --release --manifest-path casca/Cargo.toml && node -e \"require('fs').copyFileSync('casca/target/release/grabanything.exe','grabanything.exe')\"",
+    "treino": "node treino.js",
+    "empacotar": "node scripts/empacotar.js",
+    "install-browser": "npx playwright install chromium"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video-downloader",
+    "m3u8",
+    "hls",
+    "dash",
+    "mpd",
+    "blob",
+    "mediasource",
+    "stream-recorder",
+    "downloader",
+    "chrome",
+    "playwright",
+    "ffmpeg",
+    "windows",
+    "image-downloader"
+  ]
+}

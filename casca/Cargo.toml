@@ -1,0 +1,32 @@
+[package]
+name = "grabanything"
+version = "2.1.0"
+edition = "2021"
+description = "Casca do GrabAnything para Windows: abre o programa sem terminal, desenha o ícone da bandeja e faz a troca de janelas do pânico"
+license = "MIT"
+
+[[bin]]
+name = "grabanything"
+path = "src/main.rs"
+
+[dependencies.windows-sys]
+version = "0.59"
+features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_Com",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

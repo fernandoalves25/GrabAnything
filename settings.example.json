@@ -1,0 +1,33 @@
+{
+  "_comentario": "Copie para settings.json e ajuste. Tudo é opcional. A maior parte destas chaves também aparece no painel (ícone de engrenagem), que grava aqui automaticamente.",
+
+  "outputDir": "downloads",
+  "quality": "highest",
+  "filenameTemplate": "[title] - [site] - [quality]",
+
+  "threads": 4,
+  "segmentThreads": 6,
+  "maxConcurrentDownloads": 3,
+  "chunkSize": 4194304,
+  "retryAttempts": 5,
+
+  "captureAudio": true,
+  "captureSubtitles": true,
+  "mimeWatch": true,
+  "mseCapture": true,
+  "tirarPopups": true,
+  "tirarBorrado": true,
+
+  "proxies": [],
+  "proxyAuto": true,
+  "proxySites": [],
+
+  "_so_aqui": "As chaves abaixo não aparecem no painel",
+  "chromePath": null,
+  "ffmpegPath": null,
+  "ffprobePath": null,
+  "debugPort": 9222,
+  "userDataDir": "chrome-profile",
+  "profileDirectory": null,
+  "extraChromeArgs": []
+}
